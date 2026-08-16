@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ㅇㅅㅅㄹ 오랜만에 여행가다!</title>
+<meta name="description" content="진영·현주·지민의 강릉 1박 2일">
+<meta property="og:title" content="ㅇㅅㅅㄹ 오랜만에 여행가다!">
+<meta property="og:description" content="강릉으로 떠나는 1박 2일 🌊 먹고 싶은 곳·가고 싶은 곳 같이 채워봐요">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F7FB;
+    --card:#FFFFFF;
+    --ink:#152238;
+    --muted:#7C8AA0;
+    --line:#E8EEF5;
+    --blue:#2E7DF7;
+    --pink:#FF5C8A;
+    --mint:#12C2A0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Noto Sans KR',sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 90px}
+
+  /* ── Hero ─────────────────────────── */
+  .hero{
+    background:linear-gradient(135deg,#2E7DF7 0%,#12C2A0 100%);
+    border-radius:28px;padding:46px 30px 40px;margin-top:26px;
+    text-align:center;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 14px 34px rgba(46,125,247,.24);
+  }
+  .hero::after{content:'';position:absolute;width:230px;height:230px;border-radius:50%;
+    background:rgba(255,255,255,.13);right:-70px;top:-90px}
+  .hero::before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.1);left:-50px;bottom:-70px}
+  .hero > *{position:relative;z-index:1}
+  .tag{display:inline-block;background:rgba(255,255,255,.22);padding:6px 15px;
+    border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:16px}
+  .hero h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(30px,7.6vw,44px);
+    line-height:1.28;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,.12)}
+  .hero p{font-size:15px;font-weight:500;opacity:.94}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .chip{background:#fff;color:var(--blue);font-weight:700;font-size:14px;
+    padding:7px 17px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.09)}
+  .chip.off{background:rgba(255,255,255,.24);color:#fff;box-shadow:none}
+
+  /* ── Card ─────────────────────────── */
+  .card{background:var(--card);border-radius:22px;padding:26px 24px;margin-top:18px;
+    box-shadow:0 4px 18px rgba(21,34,56,.06)}
+  .card h2{font-family:'Jua',sans-serif;font-weight:400;font-size:21px;
+    display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .card h2 em{font-style:normal;font-size:12px;font-family:'Noto Sans KR';font-weight:700;
+    color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:999px}
+
+  .facts{display:grid;gap:10px}
+  .fact{display:flex;align-items:center;gap:13px;background:var(--bg);
+    border-radius:14px;padding:13px 16px}
+  .fact .ic{width:32px;height:32px;border-radius:10px;flex-shrink:0;
+    display:grid;place-items:center;font-size:16px;background:#fff}
+  .fact dt{font-size:12px;font-weight:700;color:var(--muted);min-width:38px}
+  .fact dd{font-size:15px;font-weight:700}
+
+  .tl{display:grid;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;
+    border-radius:16px;background:var(--bg)}
+  .num{width:28px;height:28px;border-radius:10px;flex-shrink:0;display:grid;
+    place-items:center;color:#fff;font-family:'Jua',sans-serif;font-size:15px}
+  .step:nth-child(1) .num{background:var(--blue)}
+  .step:nth-child(2) .num{background:var(--pink)}
+  .step:nth-child(3) .num{background:var(--mint)}
+  .step h3{font-size:15px;font-weight:800;margin-bottom:2px}
+  .step p{font-size:14px;color:var(--muted);font-weight:500}
+
+  /* ── Form ─────────────────────────── */
+  form{display:grid;gap:11px}
+  .caption{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:-3px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{font-family:inherit;font-size:14px;font-weight:700;padding:13px;
+    border-radius:14px;border:2px solid var(--line);background:#fff;
+    color:var(--muted);cursor:pointer;transition:.18s}
+  .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .seg button:last-child[aria-pressed="true"]{background:var(--mint);border-color:var(--mint)}
+  .who{display:flex;gap:8px}
+  .who button{flex:1;font-family:inherit;font-size:14px;font-weight:700;padding:11px;
+    border-radius:14px;border:2px solid var(--line);background:#fff;
+    color:var(--muted);cursor:pointer;transition:.18s}
+  .who button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .field{display:flex;align-items:center;gap:10px;background:var(--bg);
+    border:2px solid transparent;border-radius:14px;padding:0 14px}
+  .field:focus-within{border-color:var(--blue);background:#fff}
+  .field .pin{font-size:15px;flex-shrink:0}
+  .field input{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;
+    font-family:inherit;font-size:15px;font-weight:500;color:var(--ink)}
+  .field input:focus{outline:none}
+  .field input::placeholder{color:#AFBCCD;font-weight:400}
+  .add{font-family:'Jua',sans-serif;font-size:17px;color:#fff;border:0;
+    background:linear-gradient(135deg,var(--blue),var(--mint));padding:14px;
+    border-radius:14px;cursor:pointer;transition:.18s;
+    box-shadow:0 6px 16px rgba(46,125,247,.28)}
+  .add:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(46,125,247,.36)}
+  .add:active{transform:translateY(0)}
+  .add:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+
+  /* ── Lists ────────────────────────── */
+  ul{list-style:none;display:grid;gap:9px}
+  li{display:flex;align-items:flex-start;gap:11px;background:var(--bg);
+    border-radius:14px;padding:13px 15px;
+    animation:pop .32s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  li .emo{font-size:17px;line-height:1.35;flex-shrink:0}
+  li .body{flex:1;min-width:0}
+  li .name{font-size:15px;font-weight:700;word-break:break-word}
+  li .meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px}
+  li .by{font-size:11px;font-weight:700;color:#fff;background:var(--pink);
+    padding:2px 9px;border-radius:999px}
+  li .map{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
+  li .map:hover{text-decoration:underline}
+  li .del{border:0;background:transparent;color:#C3CEDC;cursor:pointer;
+    font-size:18px;line-height:1;padding:2px 4px;transition:.18s}
+  li .del:hover{color:var(--pink)}
+  .empty{background:transparent;border:2px dashed var(--line);color:#AFBCCD;
+    font-size:14px;font-weight:500;justify-content:center;padding:20px}
+
+  /* ── Status ───────────────────────── */
+  .status{
+    display:none;margin-top:18px;border-radius:16px;padding:15px 18px;
+    font-size:14px;font-weight:500;line-height:1.6;
+  }
+  .status.show{display:block}
+  .status.err{background:#FFF1F4;color:#B32A4E;border:2px solid #FFD6DF}
+  .status code{background:rgba(0,0,0,.06);padding:1px 6px;border-radius:5px;font-size:13px}
+  .live{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
+    color:var(--mint);background:#E7FAF5;padding:3px 10px;border-radius:999px;
+  }
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);
+    animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  footer{text-align:center;padding-top:34px;color:#AFBCCD;
+    font-family:'Jua',sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">2026. 09. 04 — 09. 05</span>
+    <h1>ㅇㅅㅅㄹ<br>오랜만에 여행가다!</h1>
+    <p>강릉으로 떠나는 1박 2일 🌊</p>
+    <div class="chips">
+      <span class="chip">진영</span>
+      <span class="chip">현주</span>
+      <span class="chip">지민</span>
+      <span class="chip off">가은 (다음엔 꼭!)</span>
+    </div>
+  </div>
+
+  <div class="status err" id="status"></div>
+
+  <div class="card">
+    <h2>📌 여행 개요</h2>
+    <dl class="facts">
+      <div class="fact"><span class="ic">📅</span><dt>날짜</dt><dd>9월 4일 — 5일 · 1박 2일</dd></div>
+      <div class="fact"><span class="ic">🎈</span><dt>무드</dt><dd>여고생 바이브의 깔깔여행</dd></div>
+      <div class="fact"><span class="ic">🎯</span><dt>목표</dt><dd>먹기! 그리고 바다 보기!</dd></div>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>⏰ 타임라인</h2>
+    <div class="tl">
+      <div class="step"><span class="num">1</span>
+        <div><h3>첫째 날 · 낮</h3><p>출발 → 강릉 도착, 첫 끼 → 경포 해변 산책</p></div></div>
+      <div class="step"><span class="num">2</span>
+        <div><h3>첫째 날 · 밤</h3><p>노을 보기 → 저녁 → 숙소에서 밤새 수다</p></div></div>
+      <div class="step"><span class="num">3</span>
+        <div><h3>둘째 날</h3><p>아침 바다 산책 → 커피 → 마지막 한 끼 → 귀가</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ 위시리스트 추가 <span class="live"><i></i>실시간 공유</span></h2>
+    <form id="f">
+      <div class="caption">뭐에 대한 거야?</div>
+      <div class="seg" id="seg">
+        <button type="button" data-cat="eat" aria-pressed="true">🍜 먹고 싶은 곳</button>
+        <button type="button" data-cat="go" aria-pressed="false">🏖️ 가고 싶은 곳</button>
+      </div>
+
+      <div class="caption">누가 쓰는 거야?</div>
+      <div class="who" id="who">
+        <button type="button" data-by="진영" aria-pressed="false">진영</button>
+        <button type="button" data-by="현주" aria-pressed="false">현주</button>
+        <button type="button" data-by="지민" aria-pressed="false">지민</button>
+      </div>
+
+      <div class="caption">이름이랑 지도 링크</div>
+      <div class="field">
+        <span class="pin">✨</span>
+        <input type="text" id="name" placeholder="초당순두부, 안목해변, 커피거리…" autocomplete="off">
+      </div>
+      <div class="field">
+        <span class="pin">📍</span>
+        <input type="url" id="url" placeholder="네이버 지도 링크 (선택)" autocomplete="off">
+      </div>
+
+      <button class="add" type="submit" id="submitBtn">추가하기</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>🍜 먹고 싶은 곳 <em id="c-eat">0</em></h2>
+    <ul id="list-eat"></ul>
+  </div>
+
+  <div class="card">
+    <h2>🏖️ 가고 싶은 곳 <em id="c-go">0</em></h2>
+    <ul id="list-go"></ul>
+  </div>
+
+  <footer>ㅇㅅㅅㄹ 화이팅! 🎉</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  /* ───────── 설정 ───────── */
+  var SUPABASE_URL = 'https://njrnsnemyonbunfwebrz.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Mlb8JxGHwrXVPez6AA7vXg_3SNaMcRX';
+
+  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var items = [];
+  var cat = 'eat';
+  var by = '';
+  var seg = document.getElementById('seg');
+  var who = document.getElementById('who');
+  var form = document.getElementById('f');
+  var input = document.getElementById('name');
+  var urlIn = document.getElementById('url');
+  var btn = document.getElementById('submitBtn');
+  var statusBox = document.getElementById('status');
+
+  function showError(msg){
+    statusBox.innerHTML = msg;
+    statusBox.classList.add('show');
+  }
+  function clearError(){ statusBox.classList.remove('show'); }
+
+  /* ───────── 선택 버튼 ───────── */
+  function pick(box, attr, cb){
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-' + attr + ']');
+      if(!b) return;
+      cb(b.dataset[attr]);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      input.focus();
+    });
+  }
+  pick(seg, 'cat', function(v){ cat = v; });
+  pick(who, 'by',  function(v){ by  = v; });
+
+  /* ───────── 불러오기 ───────── */
+  function load(){
+    db.from('wishes').select('*').order('created_at', { ascending: true })
+      .then(function(res){
+        if(res.error){
+          if((res.error.message || '').indexOf('wishes') !== -1){
+            showError('⚠️ <b>wishes 표를 찾을 수 없어요.</b><br>Supabase의 <code>SQL Editor</code>에서 표 만드는 SQL을 아직 실행하지 않으신 것 같아요.');
+          } else {
+            showError('⚠️ 데이터를 불러오지 못했어요.<br><code>' + res.error.message + '</code>');
+          }
+          return;
+        }
+        clearError();
+        items = res.data || [];
+        render();
+      });
+  }
+
+  /* ───────── 추가 ───────── */
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = input.value.trim();
+    if(!v){ input.focus(); return; }
+    var u = urlIn.value.trim();
+    if(u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+
+    btn.disabled = true;
+    btn.textContent = '올리는 중…';
+
+    db.from('wishes').insert({ cat: cat, name: v, url: u || null, author: by || null })
+      .select()
+      .then(function(res){
+        btn.disabled = false;
+        btn.textContent = '추가하기';
+        if(res.error){
+          showError('⚠️ 저장에 실패했어요.<br><code>' + res.error.message + '</code>');
+          return;
+        }
+        clearError();
+        input.value = '';
+        urlIn.value = '';
+        input.focus();
+        if(res.data && res.data.length){
+          var exists = items.some(function(i){ return i.id === res.data[0].id; });
+          if(!exists) items.push(res.data[0]);
+          render();
+        }
+      });
+  });
+
+  /* ───────── 삭제 ───────── */
+  document.addEventListener('click', function(e){
+    var d = e.target.closest('.del');
+    if(!d) return;
+    var id = Number(d.dataset.id);
+    items = items.filter(function(it){ return it.id !== id; });
+    render();
+    db.from('wishes').delete().eq('id', id).then(function(res){
+      if(res.error){
+        showError('⚠️ 삭제에 실패했어요.<br><code>' + res.error.message + '</code>');
+        load();
+      }
+    });
+  });
+
+  /* ───────── 실시간 동기화 ───────── */
+  db.channel('wishes-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'wishes' }, function(){
+      load();
+    })
+    .subscribe();
+
+  /* 탭으로 돌아오면 새로고침 */
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) load();
+  });
+
+  /* ───────── 그리기 ───────── */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+
+  function safeUrl(u){
+    return /^https?:\/\//i.test(u || '') ? u : '';
+  }
+
+  function render(){
+    [['eat','🍜'],['go','🏖️']].forEach(function(pair){
+      var k = pair[0], emo = pair[1];
+      var ul = document.getElementById('list-' + k);
+      var rows = items.filter(function(i){ return i.cat === k; });
+      document.getElementById('c-' + k).textContent = rows.length;
+      if(!rows.length){
+        ul.innerHTML = '<li class="empty">아직 비어 있어요! 첫 번째로 추가해봐요 ✨</li>';
+        return;
+      }
+      ul.innerHTML = rows.map(function(i){
+        var meta = '';
+        if(i.author) meta += '<span class="by">' + esc(i.author) + '</span>';
+        var u = safeUrl(i.url);
+        if(u) meta += '<a class="map" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">📍 지도 보기</a>';
+        if(meta) meta = '<div class="meta">' + meta + '</div>';
+        return '<li><span class="emo">' + emo + '</span><div class="body">' +
+               '<div class="name">' + esc(i.name) + '</div>' + meta + '</div>' +
+               '<button class="del" data-id="' + i.id + '" aria-label="삭제">&times;</button></li>';
+      }).join('');
+    });
+  }
+
+  render();
+  load();
+})();
+</script>
+</body>
+</html>
